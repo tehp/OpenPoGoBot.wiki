@@ -12,8 +12,10 @@ This is a brief overview of how this works:
 
 5. The event manager looks up the event and triggers all associated event handlers in order of priority (lower numbers first, with default priority being 0), passing them the event name and bot context as named parameters along with any other arguments passed in by the bot. Only the arguments that the handler specifies are passed in.
 
-6. Each handler performs its task. If it wishes to change the data in the event pipeline, it returns a dict with any updates arguments for the next handler to process. (ie. a filter function might take in an argument named "item_list"; it would filter that list and then return {"item_list": new_item_list}.
+6. Each handler performs its task. If it wishes to change the data in the event pipeline, it returns a dict with any updates arguments for the next handler to process. (ie. a filter function might take in an argument named `item_list`; it would filter that list and then return `{"item_list": filtered_item_list}`.
 
 7. The event manager, after each function, updates its own dictionary of arguments passed to it and then calls the next handler with these arguments. If nothing was returned, then the dictionary remains intact and the next handler is called anyway.
 
 8. This repeats until all handlers have been called.
+
+For an example of this in action, see `plugins/transfer_pokemon/__init__.py`.
