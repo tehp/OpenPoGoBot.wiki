@@ -14,6 +14,6 @@ This is a brief overview of how this works:
 
 6. Each handler performs its task. If it wishes to change the data in the event pipeline, it returns a dict with any updates arguments for the next handler to process. (ie. a filter function might take in an argument named "item_list"; it would filter that list and then return {"item_list": new_item_list}.
 
-7. The event manager, after each function, updates its own dictionary of arguments passed to it and then calls the next handler with these arguments.
+7. The event manager, after each function, updates its own dictionary of arguments passed to it and then calls the next handler with these arguments. If nothing was returned, then the dictionary remains intact and the next handler is called anyway.
 
 8. This repeats until all handlers have been called.
